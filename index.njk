@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: Home
+---
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Gewoon<span class="accent">Logisch</span></h1>
+      <p class="hero-subtitle">Raadslid in Wassenaar</p>
+      <p class="hero-text">Welkom op mijn blog. Hier deel ik mijn kijk op lokale politiek, ontwikkelingen in Wassenaar en alles wat onze gemeente bezighoudt.</p>
+      <a href="/blog/" class="btn">Lees mijn artikelen</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Recente artikelen</h2>
+    <div class="post-grid">
+      {% set blogPosts = collections.blog %}
+      {% for post in blogPosts %}
+        {% if loop.index <= 3 %}
+        <article class="post-card">
+          <div class="post-card-content">
+            <p class="post-date">{{ post.date | dutchDate }}</p>
+            <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+            <p>{{ post.templateContent | excerpt }}</p>
+            <a href="{{ post.url }}" class="read-more">Lees verder &rarr;</a>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
